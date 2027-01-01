@@ -34,4 +34,24 @@ public class EmployeeService {
     }
 
 
+
+
+    //update employee
+    public Employee updateEmployee(Long id , Employee employee){
+
+        Employee existingEmployee=employeeRepository.findById(id)
+                .orElseThrow(()->
+                        new RuntimeException("Employee not found with id"+ id)
+                );
+
+        existingEmployee.setName(employee.getName());
+        existingEmployee.setEmail(employee.getEmail());
+        existingEmployee.setDepartment(employee.getDepartment());
+        existingEmployee.setSalary(employee.getSalary());
+        return employeeRepository.save(existingEmployee);
+
+
+    }
+
+
 }

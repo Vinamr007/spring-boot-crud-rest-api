@@ -37,4 +37,13 @@ public class EmployeeController {
         return ResponseEntity.ok( employeeService.getEmployeeById(id));
     }
 
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Employee> updateEmployeeById
+            (@PathVariable Long id,
+             @Valid @RequestBody Employee employee){
+        Employee updateEmployee=
+                employeeService.updateEmployee(id , employee);
+        return ResponseEntity.ok(updateEmployee);
+    }
 }
