@@ -46,4 +46,12 @@ public class EmployeeController {
                 employeeService.updateEmployee(id , employee);
         return ResponseEntity.ok(updateEmployee);
     }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Employee> deleteEmployeeById(@PathVariable Long id){
+        employeeService.deleteEmployee(id);
+        return ResponseEntity.ok().build();
+    }
+
 }
